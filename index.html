@@ -1704,11 +1704,9 @@ try {
   .apoio-x:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
   @media (max-width:360px){.support-prompt-row{grid-template-columns:1fr}}
 
-  /* Apoiadores do mês (30 dez 2026): abre parado 3s com título
-     claro; depois cada nome desce um passo (0,9s) e fica parado
-     2,75s para ler, tipo comentários de live, sem valores.
-     Uma vez por mês, depois de entrar na conta; ciclo ~25s,
-     sai sozinho ou no «Percebi». */
+  /* Apoiadores do mês: descida contínua suave tipo live,
+     ~1,7s por nome, sem paragens e sem valores. Uma vez por
+     mês, depois de entrar; obrigatório, sem fechar, sai sozinho. */
   .supporters-sheet{border-color:var(--cyan);
     box-shadow:0 0 32px rgba(0,229,255,.30)}
   .supporters-kicker{font-family:"Orbitron",sans-serif; font-size:11px;
@@ -1734,11 +1732,8 @@ try {
     background:rgba(154,167,232,.25); overflow:hidden}
   .supporters-progress i{display:block; height:100%; width:100%;
     border-radius:999px; background:var(--cyan); transform-origin:left;
-    animation:supportersTime 24.9s linear forwards}
+    animation:supportersTime 10.2s linear forwards}
   @keyframes supportersTime{from{transform:scaleX(1)} to{transform:scaleX(0)}}
-  .supporters-ok{margin-top:14px; width:100%; min-height:52px;
-    border-color:rgba(0,229,255,.55); color:var(--cyan); font-weight:800}
-  .supporters-ok:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
   @media (prefers-reduced-motion:reduce){
     .supporters-track{transition:none !important}
     .supporters-stream{overflow-y:auto;
@@ -2651,7 +2646,6 @@ try {
       <div class="supporters-track" id="supportersTrack"></div>
     </div>
     <div class="supporters-progress" aria-hidden="true"><i id="supportersBar"></i></div>
-    <button class="btn supporters-ok" id="supportersOkBtn" type="button">Percebi</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -5872,7 +5866,7 @@ try {
   document.addEventListener("keydown", function(ev){
     if (ev.key !== "Escape") return;
     if (!supportersOverlay.classList.contains("hidden"))
-      dismissSupporters();
+      return; /* apoiadores: obrigatório, Escape não fecha */
     else if (!supportPromptOverlay.classList.contains("hidden"))
       dismissSupportPrompt();
     else if (!apoioOverlay.classList.contains("hidden"))
@@ -6007,11 +6001,10 @@ try {
      uma entrada nova "AAAA-MM" com os nomes desse mês, sem
      valores. Mostra-se a lista mais recente que já chegou, uma
      vez por lista (mês guardado no localStorage), depois de
-     entrar na conta e com a escala aberta. Abre parado 3s;
-     depois cada nome desce um passo em 0,9s e fica parado
-     2,75s para ler (6 nomes = ciclo de ~24,9s); a tela sai
-     sozinha no fim do ciclo ou no
-     botão «Percebi». Se outro cartão estiver aberto (pedido de
+     entrar na conta e com a escala aberta. Descida contínua
+     suave, ~1,7s por nome, sem paragens; obrigatório, sem
+     botão de fechar nem toque fora, sai sozinha no fim.
+     Se outro cartão estiver aberto (pedido de
      apoio mensal, Apoio, Links, dia tocado), espera e tenta
      outra vez — nunca se sobrepõe nem consome o mês. */
   var SUPPORTERS_BY_MONTH = {
@@ -6021,7 +6014,7 @@ try {
   };
   var SUPPORTERS_SEEN_KEY = "turntron-apoiadores-vistos-v1";
   var supportersOverlay = $("supportersOverlay");
-  var supportersTimer = null, supportersStepTimers = [], supportersScheduled = false;
+  var supportersTimer = null, supportersScheduled = false;
   var supportersShownThisOpen = false;
   function supportersLatestMonth(){
     var now = new Date(), m = now.getMonth() + 1;
@@ -6051,13 +6044,7 @@ try {
   }
   function hideSupporters(){
     if (supportersTimer){ clearTimeout(supportersTimer); supportersTimer = null; }
-    supportersStepTimers.forEach(clearTimeout); supportersStepTimers = [];
     supportersOverlay.classList.add("hidden");
-  }
-  function dismissSupporters(){
-    hideSupporters();
-    sndTap();
-    var b = $("apoioBtn"); if (b) b.focus();
   }
   function showSupporters(month){
     var names = SUPPORTERS_BY_MONTH[month] || [];
@@ -6072,7 +6059,6 @@ try {
     $("supportersSub").textContent = lang === "en"
       ? "Thank you for keeping the app running"
       : "Obrigado por manterem a app no ar";
-    $("supportersOkBtn").textContent = lang === "en" ? "Got it" : "Percebi";
     var colors = ["#00e5ff","#2effa8","#ffc400","#ff8ac2","#9d6bff","#4d9fff"];
     var track = $("supportersTrack");
     track.innerHTML = "";
@@ -6096,11 +6082,9 @@ try {
     supportersShownThisOpen = true;
     try { window.localStorage.setItem(SUPPORTERS_SEEN_KEY, month); } catch(e){}
     supportersOverlay.classList.remove("hidden");
-    $("supportersOkBtn").focus();
-    /* Pausa inicial de 3s; depois um passo por nome: desce em
-       0,9s e fica parado 2,75s. Começa uma lista acima e termina
-       em 0, por isso o fim coincide visualmente com o início. */
-    var totalMs = 3000 + names.length * 3650;
+    /* Descida contínua linear, ~1,7s por nome, sem paragens.
+       Começa uma lista acima e termina em 0. */
+    var totalMs = names.length * 1700;
     var bar = $("supportersBar");
     bar.style.animation = "none"; void bar.offsetWidth;
     bar.style.animation = "";
@@ -6114,14 +6098,11 @@ try {
     track.style.transform = reduced ? "translateY(0)" :
       "translateY(" + (-listPx) + "px)";
     void track.offsetWidth;
-    supportersStepTimers.forEach(clearTimeout); supportersStepTimers = [];
     if (!reduced){
-      names.forEach(function(_, i){
-        supportersStepTimers.push(setTimeout(function(){
-          track.style.transition = "transform .9s ease-in-out";
-          track.style.transform =
-            "translateY(" + (-listPx + stepPx * (i + 1)) + "px)";
-        }, 3000 + i * 3650));
+      requestAnimationFrame(function(){
+        track.style.transition =
+          "transform " + (totalMs / 1000) + "s linear";
+        track.style.transform = "translateY(0)";
       });
     }
     if (supportersTimer) clearTimeout(supportersTimer);
@@ -6144,10 +6125,7 @@ try {
       showSupporters(supportersLatestMonth());
     }, attempt ? 0 : 1000);
   }
-  $("supportersOkBtn").addEventListener("click", dismissSupporters);
-  supportersOverlay.addEventListener("click", function(ev){
-    if (ev.target === supportersOverlay) dismissSupporters();
-  });
+  /* sem fechar: nem botão, nem toque fora, nem Escape */
   /* Copiar o número MB WAY: o mesmo toque nos dois sítios —
      cartão Apoio original e mensagem mensal — copia direto e a
      botão passa a «Copiado ✓». */
