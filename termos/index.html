@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Termos de Utilização do TurnTron — aplicação gratuita de escala pessoal. Confirma sempre a escala oficial da tua empresa." />
+    <link rel="icon" href="data:," />
+    <title>Termos de Utilização — TurnTron</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#050b1d;
+        --bg2:#08122e;
+        --card:#0a1430;
+        --card2:#0d1a3d;
+        --line:rgba(0,229,255,.22);
+        --line-soft:rgba(120,160,255,.16);
+        --text:#eef4ff;
+        --muted:#a9bce0;
+        --cyan:#00e5ff;
+        --pink:#ff2e7e;
+        --green:#2effa8;
+        --amber:#ffc21f;
+        --violet:#9d6bff;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        color:var(--text);
+        font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:17px;
+        line-height:1.6;
+        background:
+          radial-gradient(900px 480px at 85% -80px, rgba(255,46,126,.14), transparent 60%),
+          radial-gradient(900px 520px at 0% -60px, rgba(0,229,255,.16), transparent 60%),
+          linear-gradient(var(--line-soft) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line-soft) 1px, transparent 1px),
+          linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+        background-size:auto,auto,44px 44px,44px 44px,auto;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      .wrap{max-width:780px;margin:0 auto;padding:40px 20px 72px}
+      .kicker{
+        display:flex;align-items:center;gap:9px;
+        font-family:"Rajdhani",sans-serif;font-weight:700;letter-spacing:.22em;
+        font-size:14px;color:var(--cyan);text-transform:uppercase;margin:0 0 14px;
+      }
+      .kicker::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+      h1{
+        font-family:"Rajdhani",sans-serif;font-weight:700;
+        font-size:clamp(38px,7vw,56px);line-height:1.05;margin:0 0 16px;letter-spacing:.01em;
+      }
+      h1 .neon{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.55)}
+      .rule{height:3px;border-radius:99px;margin:22px 0 26px;
+        background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+        box-shadow:0 0 16px rgba(0,229,255,.45)}
+      .intro{color:var(--muted);font-size:19px;margin:0;max-width:62ch}
+      .intro strong{color:var(--text)}
+      .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 0;color:var(--muted);font-size:15.5px}
+      .meta strong{color:var(--text)}
+      .actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+        padding:12px 22px;border-radius:99px;text-decoration:none;font-weight:700;font-size:16px;
+      }
+      .btn-primary{background:var(--cyan);color:#02141c;box-shadow:0 0 22px rgba(0,229,255,.4)}
+      .btn-ghost{border:1.5px solid var(--line);color:var(--text);background:rgba(10,20,48,.7)}
+      .btn:active{transform:translateY(1px)}
+      .card{
+        background:linear-gradient(180deg,var(--card2),var(--card));
+        border:1px solid var(--line);border-radius:22px;
+        padding:24px 26px;margin:26px 0;
+        box-shadow:0 18px 44px rgba(0,0,0,.4);
+      }
+      .card h2{font-family:"Rajdhani",sans-serif;font-size:22px;margin:0 0 16px;letter-spacing:.02em}
+      .checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 30px}
+      .checks li{display:flex;gap:11px;color:var(--muted)}
+      .checks strong{color:var(--text)}
+      .tick{
+        flex:0 0 auto;width:24px;height:24px;margin-top:2px;border-radius:50%;
+        display:grid;place-items:center;font-size:13px;font-weight:700;
+        color:var(--green);border:1.5px solid rgba(46,255,168,.55);
+        background:rgba(46,255,168,.08);box-shadow:0 0 12px rgba(46,255,168,.25);
+      }
+      .toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;counter-reset:toc}
+      .toc li{counter-increment:toc}
+      .toc a{
+        display:flex;gap:10px;align-items:baseline;min-height:40px;padding:8px 2px;
+        color:var(--cyan);text-decoration:none;font-weight:500;
+      }
+      .toc a::before{content:counter(toc) ".";color:var(--muted);font-weight:600}
+      .toc a:hover{text-decoration:underline}
+      section{padding:30px 0 6px;border-top:1px solid var(--line-soft);margin-top:26px;scroll-margin-top:20px}
+      section h2{
+        font-family:"Rajdhani",sans-serif;font-size:27px;margin:0 0 12px;
+        display:flex;align-items:center;gap:13px;letter-spacing:.01em;
+      }
+      .num{
+        flex:0 0 auto;width:32px;height:32px;border-radius:50%;
+        display:grid;place-items:center;font-size:16px;font-weight:700;
+        color:var(--cyan);border:1.5px solid rgba(0,229,255,.55);
+        background:rgba(0,229,255,.08);box-shadow:0 0 14px rgba(0,229,255,.28);
+      }
+      section p{color:var(--muted);margin:0 0 14px;max-width:66ch}
+      section strong{color:var(--text)}
+      section ul{margin:0 0 16px;padding-left:22px;color:var(--muted)}
+      section li{margin:0 0 9px}
+      section li::marker{color:var(--cyan)}
+      a{color:var(--cyan)}
+      .alert{
+        border:1.5px solid rgba(255,194,31,.6);border-radius:18px;
+        background:linear-gradient(180deg,rgba(255,194,31,.12),rgba(255,194,31,.05));
+        box-shadow:0 0 24px rgba(255,194,31,.14);
+        padding:20px 22px;margin:18px 0;
+      }
+      .alert p{margin:0;color:#ffe9b0;font-size:18.5px}
+      .alert strong{color:#fff3d1}
+      .note{
+        border:1px solid var(--line);border-radius:16px;background:rgba(0,229,255,.06);
+        padding:16px 20px;margin:16px 0;
+      }
+      .note p{margin:0}
+      footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:15px}
+      footer .brand{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:19px;color:var(--text)}
+      footer .brand span{color:var(--pink);text-shadow:0 0 14px rgba(255,46,126,.6)}
+      footer a{display:inline-flex;align-items:center;min-height:40px;padding:6px 2px}
+      @media (max-width:620px){
+        .wrap{padding:30px 16px 60px}
+        .checks,.toc{grid-template-columns:1fr}
+        .card{padding:20px}
+        .btn{flex:1 1 auto}
+      }
+      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="kicker">TurnTron</p>
+      <h1>Termos de <span class="neon">Utilização</span></h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="intro">
+        O TurnTron é uma <strong>aplicação gratuita de escala pessoal</strong>, criada por Vitor Lima
+        para te ajudar a organizar os teus turnos. Esta página explica, em linguagem simples,
+        as regras de utilização e onde começa e acaba a responsabilidade de cada um.
+        Ao usares o TurnTron, aceitas estes termos.
+      </p>
+      <p class="meta">
+        <span><strong>Última atualização:</strong> 30 de dezembro de 2026</span>
+        <span><strong>Aplicação:</strong> TurnTron</span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://turntron-beta.netlify.app">Abrir o TurnTron</a>
+        <a class="btn btn-ghost" href="mailto:tronlabs.comercial@gmail.com">Contacto</a>
+      </div>
+
+      <div class="card">
+        <h2>Resumo rápido</h2>
+        <ul class="checks">
+          <li><span class="tick" aria-hidden="true">✓</span><span><strong>Confirma sempre a escala oficial da tua empresa.</strong> O TurnTron não a substitui.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>A app é <strong>gratuita</strong> e serve para a tua <strong>organização pessoal</strong>.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>És <strong>responsável pelos dados</strong> que metes na app e por os manteres certos.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>Não há garantia de funcionamento contínuo. Podes <strong>apagar a tua conta</strong> quando quiseres.</span></li>
+        </ul>
+      </div>
+
+      <nav class="card" aria-label="Índice">
+        <h2>Nesta página</h2>
+        <ol class="toc">
+          <li><a href="#o-que-e">O que é o TurnTron</a></li>
+          <li><a href="#escala-oficial">A escala oficial manda</a></li>
+          <li><a href="#os-teus-dados">Os teus dados, a tua responsabilidade</a></li>
+          <li><a href="#conta">Conta e exclusão</a></li>
+          <li><a href="#disponibilidade">Disponibilidade sem garantia</a></li>
+          <li><a href="#utilizacao">Utilização aceitável</a></li>
+          <li><a href="#privacidade">Privacidade</a></li>
+          <li><a href="#alteracoes">Alterações a estes termos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ol>
+      </nav>
+
+      <section id="o-que-e">
+        <h2><span class="num">1</span>O que é o TurnTron</h2>
+        <p>
+          O TurnTron é uma ferramenta pessoal e gratuita para registares e consultares a tua
+          escala de turnos, folgas, férias, trocas e horas extra. Com conta, a tua escala fica
+          guardada e disponível em qualquer dispositivo — telemóvel, tablet ou computador.
+        </p>
+        <p>
+          O TurnTron <strong>não é uma aplicação da tua empresa</strong>, não está ligado aos sistemas
+          dela e não recebe a tua escala automaticamente. Tudo o que lá aparece foi metido por ti.
+        </p>
+      </section>
+
+      <section id="escala-oficial">
+        <h2><span class="num">2</span>A escala oficial manda</h2>
+        <div class="alert">
+          <p><strong>Confirma sempre a escala oficial da tua empresa.</strong> O TurnTron não substitui os canais oficiais.</p>
+        </div>
+        <p>
+          A escala que conta para o teu trabalho é a que a tua empresa publica nos canais
+          oficiais dela. O TurnTron é apenas um apoio à tua organização pessoal:
+        </p>
+        <ul>
+          <li>Se houver <strong>diferença entre o TurnTron e a escala oficial</strong>, vale sempre a escala oficial.</li>
+          <li>Alterações, trocas aprovadas, convocatórias e avisos da empresa chegam pelos <strong>canais oficiais</strong> — o TurnTron não os recebe nem os confirma.</li>
+          <li>Antes de cada turno, e sempre que houver mudanças, <strong>confere a escala oficial</strong>.</li>
+        </ul>
+        <p>
+          Na medida permitida por lei, não nos responsabilizamos por faltas, atrasos, trocas
+          falhadas ou qualquer outra consequência de confiares apenas no que está registado
+          no TurnTron sem confirmares a escala oficial.
+        </p>
+      </section>
+
+      <section id="os-teus-dados">
+        <h2><span class="num">3</span>Os teus dados, a tua responsabilidade</h2>
+        <p>És responsável por tudo o que metes na app:</p>
+        <ul>
+          <li><strong>Meter os dados certos</strong> — turnos, folgas, férias, trocas e horas extra — e corrigi-los quando mudarem.</li>
+          <li><strong>Conferir os registos</strong> com a escala oficial, sobretudo depois de alterações.</li>
+          <li><strong>Proteger a tua conta</strong> — não partilhes a tua senha e usa um email ao qual só tu tens acesso.</li>
+          <li>Não meter dados de outras pessoas sem necessidade nem autorização delas.</li>
+        </ul>
+        <p>
+          Não verificamos nem validamos os dados que registas. Um registo errado na app não
+          altera a tua escala real nem cria qualquer direito junto da tua empresa.
+        </p>
+      </section>
+
+      <section id="conta">
+        <h2><span class="num">4</span>Conta e exclusão</h2>
+        <p>
+          Para usares o TurnTron precisas de uma conta, com email e senha ou com o login do
+          Google. É a conta que guarda a tua escala e a sincroniza entre os teus dispositivos,
+          para não a perderes ao trocar de telemóvel.
+        </p>
+        <ul>
+          <li>A conta é <strong>pessoal</strong>: uma conta por pessoa, só para o teu uso.</li>
+          <li>Podes <strong>excluir a tua conta</strong> na própria app ou pedindo por email. Ao excluíres, a conta e os dados sincronizados são apagados.</li>
+          <li>A exclusão é <strong>definitiva</strong>: depois de apagada, a escala guardada na conta não pode ser recuperada.</li>
+        </ul>
+        <div class="note">
+          <p>Se excluíres a conta por engano, terás de criar uma nova e voltar a registar a tua escala.</p>
+        </div>
+      </section>
+
+      <section id="disponibilidade">
+        <h2><span class="num">5</span>Disponibilidade sem garantia</h2>
+        <p>
+          O TurnTron é oferecido <strong>gratuitamente e «tal como está»</strong>, sem garantia de
+          funcionamento contínuo, sem erros ou de disponibilidade permanente. Como qualquer
+          serviço online, pode haver:
+        </p>
+        <ul>
+          <li>Interrupções, manutenção ou falhas técnicas, com ou sem aviso prévio;</li>
+          <li>Alterações, suspensão ou fim de funcionalidades;</li>
+          <li>Perda ou atraso na sincronização de dados.</li>
+        </ul>
+        <p>
+          Fazemos o possível para manter a app a funcionar bem, mas, na medida permitida por
+          lei, não nos responsabilizamos por prejuízos resultantes de indisponibilidade, erros
+          ou perda de dados. A tua rede de segurança continua a ser a mesma:
+          <strong>a escala oficial da tua empresa</strong>.
+        </p>
+      </section>
+
+      <section id="utilizacao">
+        <h2><span class="num">6</span>Utilização aceitável</h2>
+        <p>Ao usares o TurnTron, comprometes-te a:</p>
+        <ul>
+          <li>Usá-lo apenas para a <strong>tua organização pessoal</strong>;</li>
+          <li>Não tentar aceder a contas ou dados de outras pessoas;</li>
+          <li>Não sobrecarregar, atacar ou tentar contornar a segurança do serviço;</li>
+          <li>Não o usar para fins ilegais nem revender ou cobrar pelo acesso à app.</li>
+        </ul>
+        <p>
+          Contas usadas de forma abusiva podem ser suspensas ou apagadas para proteger o
+          serviço e os outros utilizadores.
+        </p>
+      </section>
+
+      <section id="privacidade">
+        <h2><span class="num">7</span>Privacidade</h2>
+        <p>
+          Que dados guardamos, para que servem e como podes pedir acesso, correção ou
+          apagamento está explicado na
+          <a href="https://tronlabs-apps.github.io/turntron-privacidade/">Política de Privacidade do TurnTron</a>.
+          Não vendemos dados nem os usamos para publicidade.
+        </p>
+      </section>
+
+      <section id="alteracoes">
+        <h2><span class="num">8</span>Alterações a estes termos</h2>
+        <p>
+          Estes termos podem ser atualizados quando a app mudar. A versão em vigor é sempre a
+          publicada nesta página, com a data de atualização no topo. Se a alteração for
+          importante, procuramos avisar na própria app.
+        </p>
+        <p>
+          Continuares a usar o TurnTron depois de uma atualização significa que aceitas os
+          novos termos. Se não concordares, podes deixar de usar a app e excluir a tua conta.
+        </p>
+      </section>
+
+      <section id="contacto">
+        <h2><span class="num">9</span>Contacto</h2>
+        <p>
+          Dúvidas sobre estes termos, sobre a tua conta ou pedidos de exclusão:
+          <a href="mailto:tronlabs.comercial@gmail.com">tronlabs.comercial@gmail.com</a>.
+        </p>
+      </section>
+
+      <footer>
+        <p class="brand">Turn<span>Tron</span></p>
+        <p>
+          <a href="https://turntron-beta.netlify.app">Abrir o TurnTron</a> ·
+          <a href="https://tronlabs-apps.github.io/turntron-privacidade/">Política de Privacidade</a> ·
+          <a href="mailto:tronlabs.comercial@gmail.com">tronlabs.comercial@gmail.com</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
