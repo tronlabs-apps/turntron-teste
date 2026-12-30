@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Política de Privacidade do TurnTron: que dados são guardados, para quê, e como pedir acesso, correção ou apagamento." />
+    <link rel="icon" href="data:," />
+    <title>Política de Privacidade — TurnTron</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef3f8;
+        --surface: #ffffff;
+        --surface-2: #e3edf7;
+        --ink: #10233a;
+        --muted: #4d637c;
+        --line: #c9d8e8;
+        --accent: #0077b6;
+        --accent-ink: #ffffff;
+        --accent-soft: #dff1fb;
+        --ok: #0b7a55;
+        --shadow: 0 18px 45px rgba(16, 55, 92, .12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #06121f;
+          --surface: #0b1e33;
+          --surface-2: #102a45;
+          --ink: #eaf4ff;
+          --muted: #a9c0d8;
+          --line: #21425f;
+          --accent: #22b8f0;
+          --accent-ink: #03202f;
+          --accent-soft: #0d3049;
+          --ok: #3ddc97;
+          --shadow: 0 18px 45px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 420px at 85% -120px, var(--accent-soft), transparent 65%),
+          var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { color: var(--accent); text-underline-offset: 3px; }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 56px; }
+
+      header { padding: 18px 2px 8px; }
+      .app {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-weight: 800; letter-spacing: .04em; font-size: .95rem;
+        color: var(--accent); text-transform: uppercase;
+      }
+      .app::before {
+        content: ""; width: 12px; height: 12px; border-radius: 3px;
+        background: var(--accent);
+        box-shadow: 0 0 0 5px var(--accent-soft);
+      }
+      h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.12; margin: 14px 0 10px; letter-spacing: -.02em; }
+      .lede { font-size: 1.08rem; color: var(--muted); margin: 0 0 18px; max-width: 62ch; }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: .94rem; margin-bottom: 20px; }
+      .meta strong { color: var(--ink); }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 26px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 10px 18px; border-radius: 999px;
+        font-weight: 700; text-decoration: none; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink);
+      }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+      .summary {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow); padding: 20px 22px; margin-bottom: 26px;
+      }
+      .summary h2 { margin: 0 0 12px; font-size: 1.05rem; }
+      .summary ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      @media (min-width: 640px) { .summary ul { grid-template-columns: 1fr 1fr; } }
+      .summary li { display: flex; gap: 10px; align-items: flex-start; }
+      .tick {
+        flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--ok);
+        display: grid; place-items: center; font-weight: 900; font-size: .85rem; margin-top: 2px;
+      }
+
+      nav.toc {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        padding: 16px 22px; margin-bottom: 30px;
+      }
+      nav.toc h2 { margin: 0 0 8px; font-size: 1rem; }
+      nav.toc ol { margin: 0; padding-left: 1.3rem; columns: 2; column-gap: 32px; }
+      @media (max-width: 560px) { nav.toc ol { columns: 1; } }
+      nav.toc li { break-inside: avoid; }
+      nav.toc a { display: inline-block; padding: 5px 0; }
+
+      section { padding: 22px 2px; border-top: 1px solid var(--line); }
+      section:first-of-type { border-top: 0; }
+      h2.sec { font-size: 1.35rem; margin: 0 0 10px; letter-spacing: -.01em; display: flex; gap: 12px; align-items: baseline; }
+      h2.sec .num {
+        flex: 0 0 auto; font-size: .85rem; font-weight: 800; color: var(--accent);
+        background: var(--accent-soft); border-radius: 999px; padding: 2px 10px;
+        transform: translateY(-2px);
+      }
+      p { margin: 0 0 12px; }
+      ul.plain { margin: 0 0 12px; padding-left: 1.25rem; }
+      ul.plain li { margin-bottom: 7px; }
+      .note {
+        background: var(--surface-2); border-radius: 14px; padding: 14px 16px; margin: 14px 0 4px;
+      }
+      .note p:last-child { margin-bottom: 0; }
+
+      .contact {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow); padding: 24px 22px; margin-top: 30px;
+      }
+      .contact h2 { margin: 0 0 8px; font-size: 1.3rem; }
+      .contact .mail { font-weight: 800; word-break: break-all; display: inline-block; padding: 6px 0; }
+      footer { color: var(--muted); font-size: .92rem; text-align: center; padding: 30px 10px 6px; }
+      footer a { display: inline-block; padding: 6px 2px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      @media print {
+        body { background: #fff; }
+        .actions, nav.toc { display: none; }
+        .summary, .contact { box-shadow: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <span class="app">TurnTron</span>
+        <h1>Política de Privacidade</h1>
+        <p class="lede">
+          O TurnTron é uma aplicação de escala de turnos criada por Vitor Lima.
+          Esta página explica, em linguagem simples, que dados são guardados quando
+          crias uma conta, para que servem e como podes pedir o seu acesso, correção ou apagamento.
+        </p>
+        <div class="meta">
+          <span><strong>Última atualização:</strong> 30 de dezembro de 2026</span>
+          <span><strong>Aplicação:</strong> TurnTron</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://turntron-beta.netlify.app">Abrir o TurnTron</a>
+          <a class="btn" href="#contacto">Contacto de privacidade</a>
+        </div>
+      </header>
+
+      <div class="summary" aria-labelledby="resumo">
+        <h2 id="resumo">Resumo rápido</h2>
+        <ul>
+          <li><span class="tick" aria-hidden="true">✓</span><span>A conta é <strong>opcional</strong> — o login serve para guardar e sincronizar a tua escala entre aparelhos.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>Guardamos apenas o <strong>email</strong>, a tua <strong>escala, marcações e horas extra</strong> sincronizadas e as datas da conta.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><strong>Não vendemos dados</strong> e <strong>não usamos os teus dados para publicidade</strong>.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>Podes pedir <strong>acesso, correção ou apagamento</strong> da conta e dos dados por email.</span></li>
+        </ul>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2>Nesta página</h2>
+        <ol>
+          <li><a href="#responsavel">Quem é responsável</a></li>
+          <li><a href="#dados">Que dados guardamos</a></li>
+          <li><a href="#finalidade">Para que usamos os dados</a></li>
+          <li><a href="#google">Login com Google</a></li>
+          <li><a href="#onde">Onde ficam guardados</a></li>
+          <li><a href="#partilha">Partilha com terceiros</a></li>
+          <li><a href="#tempo">Quanto tempo guardamos</a></li>
+          <li><a href="#direitos">Os teus direitos</a></li>
+          <li><a href="#seguranca">Segurança</a></li>
+          <li><a href="#alteracoes">Alterações a esta política</a></li>
+        </ol>
+      </nav>
+
+      <section id="responsavel">
+        <h2 class="sec"><span class="num">1</span> Quem é responsável</h2>
+        <p>
+          O TurnTron foi criado e é gerido por <strong>Vitor Lima</strong>, responsável pelo
+          tratamento dos dados descritos nesta política. Para qualquer questão de privacidade,
+          usa o contacto no fim desta página:
+          <a href="mailto:tronlabs.comercial@gmail.com">tronlabs.comercial@gmail.com</a>.
+        </p>
+        <p>
+          Página inicial da aplicação:
+          <a href="https://turntron-beta.netlify.app">https://turntron-beta.netlify.app</a>
+        </p>
+      </section>
+
+      <section id="dados">
+        <h2 class="sec"><span class="num">2</span> Que dados guardamos</h2>
+        <p>Se criares uma conta (com email ou com Google), guardamos apenas:</p>
+        <ul class="plain">
+          <li><strong>O teu endereço de email</strong> — usado para identificar e gerir a tua conta;</li>
+          <li><strong>A tua escala de turnos sincronizada</strong> — incluindo as marcações que fazes e as horas extra que registas;</li>
+          <li><strong>Datas da conta</strong> — data de criação e data do último acesso.</li>
+        </ul>
+        <div class="note">
+          <p>
+            O login é <strong>opcional</strong>. Se não criares conta, não recolhemos o teu email
+            nem sincronizamos a tua escala para os nossos servidores.
+          </p>
+        </div>
+      </section>
+
+      <section id="finalidade">
+        <h2 class="sec"><span class="num">3</span> Para que usamos os dados</h2>
+        <p>Usamos os dados guardados apenas para:</p>
+        <ul class="plain">
+          <li><strong>Guardar e sincronizar a tua escala</strong> entre os teus aparelhos;</li>
+          <li><strong>Gerir a tua conta</strong> — permitir o login, identificar a conta e responder a pedidos teus sobre os teus dados.</li>
+        </ul>
+        <p>
+          Não vendemos os teus dados, não os usamos para publicidade e não os usamos
+          para qualquer finalidade diferente das indicadas acima.
+        </p>
+      </section>
+
+      <section id="google">
+        <h2 class="sec"><span class="num">4</span> Login com Google</h2>
+        <p>
+          Se escolheres entrar com a tua conta Google, usamos esse login apenas para
+          te autenticar e identificar a tua conta no TurnTron através do teu endereço de email.
+        </p>
+        <ul class="plain">
+          <li>Os dados obtidos através do login Google são usados <strong>só para o login e a gestão da conta</strong>;</li>
+          <li><strong>Não são vendidos</strong>, <strong>não são usados para publicidade</strong> e <strong>não são partilhados</strong> com terceiros, exceto o prestador de infraestrutura indicado na secção seguinte, na medida necessária para o login funcionar;</li>
+          <li>Podes deixar de usar o login Google a qualquer momento e pedir o apagamento da conta e dos dados pelo contacto indicado nesta página.</li>
+        </ul>
+      </section>
+
+      <section id="onde">
+        <h2 class="sec"><span class="num">5</span> Onde ficam guardados</h2>
+        <p>
+          A conta e a sincronização funcionam através da <strong>Supabase</strong>, com servidores
+          na <strong>Europa (Irlanda)</strong>. É lá que ficam guardados o email, a escala
+          sincronizada e as datas da conta.
+        </p>
+        <p>
+          Cada conta só tem acesso aos seus próprios dados: a tua escala sincronizada
+          não é visível para outros utilizadores do TurnTron.
+        </p>
+      </section>
+
+      <section id="partilha">
+        <h2 class="sec"><span class="num">6</span> Partilha com terceiros</h2>
+        <p>
+          Não vendemos nem cedemos os teus dados a terceiros para fins comerciais ou publicitários.
+          O único prestador que trata os dados por nossa conta é a <strong>Supabase</strong>,
+          que fornece a infraestrutura de login e base de dados descrita acima.
+        </p>
+        <p>
+          Só poderemos divulgar dados se formos obrigados por lei ou por ordem de uma
+          autoridade competente.
+        </p>
+      </section>
+
+      <section id="tempo">
+        <h2 class="sec"><span class="num">7</span> Quanto tempo guardamos</h2>
+        <p>
+          Guardamos os dados da conta enquanto a conta existir e for usada para sincronizar
+          a tua escala. Quando pedires o apagamento da conta, apagamos o email, a escala
+          sincronizada e as datas associadas, sem demora injustificada.
+        </p>
+      </section>
+
+      <section id="direitos">
+        <h2 class="sec"><span class="num">8</span> Os teus direitos</h2>
+        <p>Podes, a qualquer momento, pedir:</p>
+        <ul class="plain">
+          <li><strong>Acesso</strong> aos dados guardados sobre ti;</li>
+          <li><strong>Correção</strong> de dados incorretos ou incompletos;</li>
+          <li><strong>Apagamento</strong> da tua conta e de todos os dados associados;</li>
+          <li><strong>Limitação ou oposição</strong> ao tratamento dos teus dados, nos casos previstos na lei.</li>
+        </ul>
+        <p>
+          Para exercer qualquer destes direitos, escreve para
+          <a href="mailto:tronlabs.comercial@gmail.com">tronlabs.comercial@gmail.com</a>
+          a partir do email da conta, para podermos confirmar que o pedido é teu.
+        </p>
+      </section>
+
+      <section id="seguranca">
+        <h2 class="sec"><span class="num">9</span> Segurança</h2>
+        <p>
+          O acesso aos dados sincronizados está protegido pelo login da tua conta e pelas
+          regras de acesso da base de dados, que limitam cada conta aos seus próprios dados.
+          Nenhum sistema é 100% infalível, mas tratamos apenas os dados mínimos necessários
+          para a sincronização funcionar.
+        </p>
+      </section>
+
+      <section id="alteracoes">
+        <h2 class="sec"><span class="num">10</span> Alterações a esta política</h2>
+        <p>
+          Se esta política mudar, a nova versão é publicada nesta mesma página e a data de
+          «Última atualização» no topo é alterada. Se a mudança afetar de forma importante
+          o tratamento dos teus dados, procuraremos avisar os utilizadores com conta.
+        </p>
+      </section>
+
+      <div class="contact" id="contacto">
+        <h2>Contacto de privacidade</h2>
+        <p>
+          Para acesso, correção ou apagamento da tua conta e dos teus dados — ou qualquer
+          dúvida sobre esta política — escreve para:
+        </p>
+        <p><a class="mail" href="mailto:tronlabs.comercial@gmail.com">tronlabs.comercial@gmail.com</a></p>
+        <div class="actions" style="margin-bottom:0">
+          <a class="btn primary" href="mailto:tronlabs.comercial@gmail.com?subject=TurnTron%20%E2%80%94%20privacidade">Enviar email</a>
+          <a class="btn" href="https://turntron-beta.netlify.app">Abrir o TurnTron</a>
+        </div>
+      </div>
+
+      <footer>
+        TurnTron · criado por Vitor Lima ·
+        <a href="https://turntron-beta.netlify.app">turntron-beta.netlify.app</a>
+      </footer>
+    </main>
+  </body>
+</html>
